@@ -16,7 +16,36 @@ public class MyActivity extends Activity {
 }
 ```
 
-## Why you should use Genaroid?
-Currently we have two way to simplify code throught annotations: reflection and annotation processing. The reflection is simple way but it works in run time, so it works slow. The annotation processing works in compile time and do not decrease perfomance in run time. With annotation processing we can generate any Java code and even change existing code! The first feature (generate new classes) actively used by many popular libraries (such as [AndroidAnnotations](https://github.com/excilys/androidannotations) or [BetterKnife](https://github.com/JakeWharton/butterknife)). But unfortunately don't know any libraries that use the second feature (change existing classes). As result these libraries cann't work with private class members and user must use generated classes instead of originals.
+## @InstanceState
+You can save the instance state of your activity or fragment when it is destroyed by annotating your attributes :
 
-The Genaroid library should fix this.
+```java
+public class MyActivity extends Activity {
+    @InstanceState
+    private int someField;
+}
+```
+The attributes values are automatically saved when the system call [onSaveInstanceState(Bundle)](http://developer.android.com/reference/android/app/Activity.html#onSaveInstanceState(android.os.Bundle)). All of those values are restored when [onCreate(Bundle)](http://developer.android.com/reference/android/app/Activity.html#onCreate(android.os.Bundle)) is called by the system.
+
+## @BuilderParam
+The `@BuilderParam` annotation indicates that an activity or fragment field should be injected with the corresponding [Extra](http://developer.android.com/reference/android/content/Intent.html#getExtras%28%29) from the [Intent](http://developer.android.com/reference/android/content/Intent.html) that was used to start the activity or [Fragment Arguments](http://developer.android.com/reference/android/app/Fragment.html#getArguments()).
+
+Usage example:
+
+```java
+@GActivity
+public class MyActivity extends Activity {
+    @BuilderParam
+    String defaultLogin;
+
+    @BuilderParam(value = "defaultPassword", optional = true)
+    String defaultPass;
+}
+```
+If you do not provide any value for the `@BuilderParam` annotation, the name of the field will be used as key in a [Bundle](http://developer.android.com/reference/android/os/Bundle.html).
+
+You can use the generated builder to pass field values:
+```java
+new MyActivityBuilder(this, "default login").defaultPass("default pass").start();
+```
+By default a field is considered requilred and it must be set in the builder constructor. But you can mark it as optional and Genaroid will append a setter method for it: `@BuilderParam(optional = true)`. The setter method in the generated builder will always have the same name as the argument. By default, the key used to bind the value is the field name, but you can change it by providing a value to the `@BuilderParam` annotation: `@BuilderParam("defaultPassword")`.
