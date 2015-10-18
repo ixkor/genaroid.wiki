@@ -1,3 +1,20 @@
+## Configuration
+Gradle:
+```groovy
+buildscript {
+    dependencies {
+        classpath 'com.neenbedankt.gradle.plugins:android-apt:1.8'
+    }
+}
+
+apply plugin: 'com.neenbedankt.android-apt'
+
+dependencies {
+    compile 'net.xkor.genaroid:core:1.2.3'
+    apt 'net.xkor.genaroid:compiler:1.2.3'
+}
+```
+
 ## Available Annotations
 * [@ViewById](#viewbyid) - inject view to Activity, Fragment or other object field;
 * [@InstanceState](#instancestate) - save and restore a field value when Activity or Fragment are recreated;
