@@ -1,8 +1,9 @@
 ## Available Annotations
 * [@ViewById](#viewbyid) - inject view to Activity, Fragment or other object field;
-* [@InstanceState](#instancestate) - save and restore a field value when Activity or Fragment were recreated;
+* [@InstanceState](#instancestate) - save and restore a field value when Activity or Fragment are recreated;
 * [@BuilderParam](#builderparam) - add a field to Activity or Fragment builder;
 * [@GActivity and @GFragment](#gactivity-and-gfragment);
+* [@OnClick and other envents](#events);
 
 ## @ViewById
 The `@ViewById` annotation indicates that an activity field should be bound with the corresponding View component from the layout. It is the same as calling the [findViewById()](http://developer.android.com/reference/android/app/Activity.html#findViewById%28int%29) method. The view id must be set in the annotation parameter, ie `@ViewById(R.id.myTextView)`.
@@ -51,4 +52,30 @@ new MyActivityBuilder(this, "default login").defaultPass("default pass").start()
 By default a field is considered requilred and it must be set in the builder constructor. But you can mark it as optional and Genaroid will append a setter method for it: `@BuilderParam(optional = true)`. The setter method in the generated builder will always have the same name as the argument. By default, the key used to bind the value is the field name, but you can change it by providing a value to the `@BuilderParam` annotation: `@BuilderParam("defaultPassword")`.
 
 ## @GActivity and @GFragment
+Annotate your activities and fragments with `@GActivity` or `@GFragment` to generating builders for it. Also you can set layout in the annotation value parameter.
+By default in the first activity (or fragment) in class hierarchy annotated with `@GActivity` (or `@GFragment`) will be injected Genaroid calls for all methods. But you can set annotation injectCalls parameter to can add its manualy.
+* `InjectGenaroidCall.ALL` - all calls will be injected, this is default value;
+* `InjectGenaroidCall.NONE` - no calls will not be injected;
+* `InjectGenaroidCall.BIND` - `Genaroid.bind` will be injected to `onContentChanged` method of activity or to `onViewCreated` method of fragment, `Genaroid.unbind` will be injected to `onDestroyView` method of fragment;
+* `InjectGenaroidCall.INSTANCE_STATE` - `Genaroid.saveInstanceState` will be injected to `onSaveInstanceState` method of activity or fragment, `Genaroid.restoreInstanceState` will be injected to `onCreate` method of activity or fragment;
+* `InjectGenaroidCall.READ_PARAMS` - `Genaroid.readParams` will be injected to `onCreate` method of activity or fragment and to `onNewIntent` method of activity;
+* `InjectGenaroidCall.INFLATE_LAYOUT` - method `onCreateView` of fragment will be overrided to return layout from annotation `@GFragment`:
+```java
+    @Override
+    public View onCreateView(LayoutInflater infalter, ViewGroup container, Bundle instanceState) {
+        if (Genaroid.getLayoutId(this) != 0) {
+            return infalter.inflate(Genaroid.getLayoutId(this), container, false);
+        } else {
+            return null;
+        }
+    }
+```
+ Next code will be injected to 'onCreate' method of activity:
+```java
+if (Genaroid.getLayoutId(this) != 0) {
+    setContentView(Genaroid.getLayoutId(this));
+}
+```
+
+## Events
 Comming soon...
