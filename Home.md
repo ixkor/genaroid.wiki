@@ -117,4 +117,5 @@ You must set following parameters of annotation `@CustomListener`:
 * `listenerClass` - class of event listener;
 * `listenerSetterName` - a name of setter method for event listener;
 * `listenerMethodName` - a name of listener method that should be used, can be omitted if listener contains only one method;
+
 The new annotation must contains only one parameter with name `value` and type `int[]`.
