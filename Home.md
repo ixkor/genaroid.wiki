@@ -59,23 +59,7 @@ By default in the first activity (or fragment) in class hierarchy annotated with
 * `InjectGenaroidCall.BIND` - `Genaroid.bind` will be injected to `onContentChanged` method of activity or to `onViewCreated` method of fragment, `Genaroid.unbind` will be injected to `onDestroyView` method of fragment;
 * `InjectGenaroidCall.INSTANCE_STATE` - `Genaroid.saveInstanceState` will be injected to `onSaveInstanceState` method of activity or fragment, `Genaroid.restoreInstanceState` will be injected to `onCreate` method of activity or fragment;
 * `InjectGenaroidCall.READ_PARAMS` - `Genaroid.readParams` will be injected to `onCreate` method of activity or fragment and to `onNewIntent` method of activity;
-* `InjectGenaroidCall.INFLATE_LAYOUT` - method `onCreateView` of fragment will be overrided to return layout from annotation `@GFragment`:
-```java
-    @Override
-    public View onCreateView(LayoutInflater infalter, ViewGroup container, Bundle instanceState) {
-        if (Genaroid.getLayoutId(this) != 0) {
-            return infalter.inflate(Genaroid.getLayoutId(this), container, false);
-        } else {
-            return null;
-        }
-    }
-```
- Next code will be injected to 'onCreate' method of activity:
-```java
-if (Genaroid.getLayoutId(this) != 0) {
-    setContentView(Genaroid.getLayoutId(this));
-}
-```
+* `InjectGenaroidCall.INFLATE_LAYOUT` - `Genaroid.setContentView` will be injected to `onCreate` method of activity, method `onCreateView` of fragment will be overrided to return layout from annotation `@GFragment`: `Genaroid.inflate(this, inflater, container)`
 
 ## Events
 Comming soon...
