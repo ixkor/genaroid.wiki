@@ -62,4 +62,9 @@ By default in the first activity (or fragment) in class hierarchy annotated with
 * `InjectGenaroidCall.INFLATE_LAYOUT` - `Genaroid.setContentView` will be injected to `onCreate` method of activity, method `onCreateView` of fragment will be overrided to return layout from annotation `@GFragment`: `Genaroid.inflate(this, inflater, container)`
 
 ## Events
-Comming soon...
+Currently, Genaroid supports the following events on views:
+* [Clicks](http://developer.android.com/reference/android/view/View.OnClickListener.html) with `@OnClick`
+* [Long clicks](http://developer.android.com/reference/android/view/View.OnLongClickListener.html) with `@OnLongClick`
+* [Item clicks](http://developer.android.com/reference/android/widget/AdapterView.OnItemClickListener.html) with `@OnItemClick`
+* [Item long clicks](http://developer.android.com/reference/android/widget/AdapterView.OnItemLongClickListener.html) with `@OnItemLongClick`
+* [Item selected](http://developer.android.com/reference/android/widget/AdapterView.OnItemSelectedListener.html) with `@OnItemSelected` and `OnNothingSelected`
