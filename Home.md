@@ -111,6 +111,7 @@ You can define your events that will work like built-in events of Genaroid. It i
 public @interface OnNothingSelected {
     @IdRes int[] value();
 }
+```
 You must set following parameters of annotation `@CustomListener`:
 * `targetClass` - class of view that contains setter method for event listener;
 * `listenerClass` - class of event listener;
