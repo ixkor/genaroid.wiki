@@ -4,6 +4,7 @@
 * [@BuilderParam](#builderparam) - add a field to Activity or Fragment builder;
 * [@GActivity and @GFragment](#gactivity-and-gfragment);
 * [@OnClick and other envents](#events);
+* [@CustomListener](#customlistener) - user defined events;
 
 ## @ViewById
 The `@ViewById` annotation indicates that an activity field should be bound with the corresponding View component from the layout. It is the same as calling the [findViewById()](http://developer.android.com/reference/android/app/Activity.html#findViewById%28int%29) method. The view id must be set in the annotation parameter, ie `@ViewById(R.id.myTextView)`.
@@ -71,8 +72,8 @@ Currently, Genaroid supports the following events on views:
 
 The view id must be set in the annotation parameter, ie `@OnClick(R.id.myButton)`.
 If the same method handles multiple views, multiple view ids can be given in the following format: `@OnClick({R.id.myButton, R.id.myOtherButton})`.
-Two or more different methods can handle the same view, but order of calls can be random.
-The method may have any parameters of listener method, but their order should be equal with order of listener method parameters.
+
+The method may have any parameters of listener method, but their order should be equal with order of listener method parameters. Two or more different methods can handle the same view, but order of calls can be random.
 
 Usage example:
 ```java
@@ -96,3 +97,23 @@ private void onItemClickById(View view, long id) {
     //...
 }
 ```
+
+## @CustomListener
+You can define your events that will work like built-in events of Genaroid. It is very simple. You need only create a new annotation and annotate it with `@Retention`, `@Target` and `@CustomListener`:
+```java
+@Retention(RetentionPolicy.SOURCE)
+@Target(ElementType.METHOD)
+@CustomListener(
+        targetClass = AdapterView.class,
+        listenerClass = AdapterView.OnItemSelectedListener.class,
+        listenerSetterName = "setOnItemSelectedListener",
+        listenerMethodName = "onNothingSelected")
+public @interface OnNothingSelected {
+    @IdRes int[] value();
+}
+You must set following parameters of annotation `@CustomListener`:
+* `targetClass` - class of view that contains setter method for event listener;
+* `listenerClass` - class of event listener;
+* `listenerSetterName` - a name of setter method for event listener;
+* `listenerMethodName` - a name of listener method that should be used, can be omitted if listener contains only one method;
+The new annotation must contains only one parameter with name `value` and type `int[]`.
