@@ -67,4 +67,32 @@ Currently, Genaroid supports the following events on views:
 * [Long clicks](http://developer.android.com/reference/android/view/View.OnLongClickListener.html) with `@OnLongClick`
 * [Item clicks](http://developer.android.com/reference/android/widget/AdapterView.OnItemClickListener.html) with `@OnItemClick`
 * [Item long clicks](http://developer.android.com/reference/android/widget/AdapterView.OnItemLongClickListener.html) with `@OnItemLongClick`
-* [Item selected](http://developer.android.com/reference/android/widget/AdapterView.OnItemSelectedListener.html) with `@OnItemSelected` and `OnNothingSelected`
+* [Item selected](http://developer.android.com/reference/android/widget/AdapterView.OnItemSelectedListener.html) with `@OnItemSelected` and `@OnNothingSelected`
+
+The view id must be set in the annotation parameter, ie `@OnClick(R.id.myButton)`.
+If the same method handles multiple views, multiple view ids can be given in the following format: `@OnClick({R.id.myButton, R.id.myOtherButton})`.
+Two or more different methods can handle the same view, but order of calls can be random.
+The method may have any parameters of listener method, but their order should be equal with order of listener method parameters.
+
+Usage example:
+```java
+@OnClick(R.id.myButton)
+private void myButtonWasClicked() {
+    //...
+}
+
+@OnClick({R.id.myButton, R.id.myOtherButton})
+private void handlesTwoButtons(View button) {
+    //...
+}
+
+@OnItemClick(R.id.listView)
+private void onItemClick(View view, int position) {
+    //...
+}
+
+@OnItemClick(R.id.listView)
+private void onItemClickById(View view, long id) {
+    //...
+}
+```
